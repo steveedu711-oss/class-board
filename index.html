@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>七年三班｜班級公告</title>
+  <style>
+    :root {
+      --bg: #f4f8f6;
+      --surface: #ffffff;
+      --primary: #1f7a63;
+      --primary-soft: #e6f4ef;
+      --accent: #d97706;
+      --accent-soft: #fef3c7;
+      --urgent: #dc2626;
+      --urgent-soft: #fee2e2;
+      --text: #1e293b;
+      --text-muted: #475569;
+      --border: #dce7e2;
+      --radius: 16px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      font-size: 18px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      padding: 16px 14px 40px;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* 頂部班級資訊 */
+    .header-card {
+      background: linear-gradient(135deg, #1f7a63 0%, #2a9d80 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .class-title {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      line-height: 1.2;
+    }
+
+    .week-badge {
+      background: rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(4px);
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .teacher-info {
+      font-size: 1.05rem;
+      opacity: 0.95;
+      font-weight: 500;
+    }
+
+    /* 通用卡片 */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* 考試倒數 */
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .countdown-item {
+      background: var(--primary-soft);
+      border-radius: 14px;
+      padding: 16px 14px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .countdown-item.is-soon {
+      background: var(--accent-soft);
+    }
+
+    .countdown-item.is-today {
+      background: var(--urgent-soft);
+    }
+
+    .exam-name {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .exam-date {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .exam-days {
+      font-size: 1.75rem;
+      font-weight: 900;
+      color: var(--primary);
+      line-height: 1.2;
+      margin-top: 2px;
+    }
+
+    .countdown-item.is-soon .exam-days {
+      color: var(--accent);
+    }
+
+    .countdown-item.is-today .exam-days {
+      color: var(--urgent);
+    }
+
+    .exam-days small {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-left: 2px;
+    }
+
+    /* 列表樣式（作業與提醒） */
+    .item-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      background: #f9fbfa;
+      border: 1px solid #e8f0ec;
+      border-radius: 12px;
+    }
+
+    .item-main {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .due-tag {
+      flex-shrink: 0;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    .notice-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      background: #fffdf7;
+      border: 1px solid #f5e8c8;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      font-weight: 600;
+    }
+
+    .notice-dot {
+      flex-shrink: 0;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      margin-top: 9px;
+    }
+
+    /* 常用連結 */
+    .link-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .link-btn {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-decoration: none;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 1.1rem;
+      font-weight: 700;
+      padding: 15px 18px;
+      border-radius: 12px;
+      min-height: 54px;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .link-btn:active {
+      transform: scale(0.99);
+      background: #d3ebe2;
+    }
+
+    .link-arrow {
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    /* 頁尾 */
+    .footer {
+      text-align: center;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      padding-top: 6px;
+    }
+
+    @media (max-width: 400px) {
+      .countdown-grid {
+        grid-template-columns: 1fr;
+      }
+      .class-title {
+        font-size: 1.75rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <!-- 1. 班級基本資訊（請依實際情況修改導師姓名與週次） -->
+    <header class="header-card">
+      <div class="header-top">
+        <h1 class="class-title">七年三班</h1>
+        <span class="week-badge">第 16 週</span>
+      </div>
+      <p class="teacher-info">導師：陳老師</p>
+    </header>
+
+    <!-- 3. 考試倒數（每天自動依系統日期計算） -->
+    <section class="card" aria-labelledby="countdown-heading">
+      <h2 class="section-title" id="countdown-heading">⏰ 考試倒數</h2>
+      <div class="countdown-grid">
+        <div class="countdown-item" data-exam-date="2026-12-21">
+          <div class="exam-name">數學小考</div>
+          <div class="exam-date">2026-12-21（下週一）</div>
+          <div class="exam-days" aria-live="polite">計算中…</div>
+        </div>
+        <div class="countdown-item" data-exam-date="2027-01-12">
+          <div class="exam-name">第二次段考</div>
+          <div class="exam-date">2027-01-12（二）</div>
+          <div class="exam-days" aria-live="polite">計算中…</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 本週作業 -->
+    <section class="card" aria-labelledby="homework-heading">
+      <h2 class="section-title" id="homework-heading">📚 本週作業</h2>
+      <ul class="item-list">
+        <li class="item-row">
+          <span class="item-main">數學習作 P.32～35</span>
+          <span class="due-tag">週三交</span>
+        </li>
+        <li class="item-row">
+          <span class="item-main">國文第五課生字</span>
+          <span class="due-tag">週四交</span>
+        </li>
+        <li class="item-row">
+          <span class="item-main">英語單字卡 Unit 4</span>
+          <span class="due-tag">週五交</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 4. 提醒事項 -->
+    <section class="card" aria-labelledby="notice-heading">
+      <h2 class="section-title" id="notice-heading">📌 提醒事項</h2>
+      <ul class="item-list">
+        <li class="notice-row">
+          <span class="notice-dot" aria-hidden="true"></span>
+          <span>週五穿運動服</span>
+        </li>
+        <li class="notice-row">
+          <span class="notice-dot" aria-hidden="true"></span>
+          <span>校外教學同意書週三前交回</span>
+        </li>
+        <li class="notice-row">
+          <span class="notice-dot" aria-hidden="true"></span>
+          <span>班費 200 元</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 5. 常用連結 -->
+    <section class="card" aria-labelledby="links-heading">
+      <h2 class="section-title" id="links-heading">🔗 常用連結</h2>
+      <div class="link-list">
+        <a class="link-btn" href="#">
+          <span>聯絡簿</span>
+          <span class="link-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="link-btn" href="#">
+          <span>Google Classroom</span>
+          <span class="link-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="link-btn" href="#">
+          <span>學校行事曆</span>
+          <span class="link-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+
+    <footer class="footer">
+      最後更新：2026-12-14
+    </footer>
+  </main>
+
+  <script>
+    (function updateCountdowns() {
+      const now = new Date();
+      const todayUtc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+      const msPerDay = 24 * 60 * 60 * 1000;
+
+      document.querySelectorAll(".countdown-item[data-exam-date]").forEach((card) => {
+        const dateStr = card.getAttribute("data-exam-date");
+        const parts = dateStr.split("-").map(Number);
+        if (parts.length !== 3 || parts.some(Number.isNaN)) return;
+
+        const targetUtc = Date.UTC(parts[0], parts[1] - 1, parts[2]);
+        const diffDays = Math.round((targetUtc - todayUtc) / msPerDay);
+        const daysEl = card.querySelector(".exam-days");
+
+        card.classList.remove("is-soon", "is-today");
+
+        if (diffDays > 0) {
+          daysEl.innerHTML = `還剩 ${diffDays}<small>天</small>`;
+          if (diffDays <= 7) {
+            card.classList.add("is-soon");
+          }
+        } else if (diffDays === 0) {
+          daysEl.textContent = "就是今天";
+          card.classList.add("is-today");
+        } else {
+          daysEl.textContent = "已結束";
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
